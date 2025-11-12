@@ -1,0 +1,1499 @@
+To implement Encapsulation:
+--------------------------------
+i) declare class as public
+ii) declare variables as private
+iii) write one public no parameter constructor and one public parametrized constructor
+iv) write one pair of public setter and getter methods for each private variable
+v) override equals(), hashCode() and toString() methods
+
+// Book.java
+public class Book {
+	private String title;
+	private String author;
+	private int year;
+	
+	public Book() {
+		super();
+	}
+	// constructor initializes constructor parameters to class instance variables
+	public Book(String title, String author, int year) {
+		this.title=title;
+		this.author=author;
+		this.year=year;
+	}
+	public void setTitle(String title) {
+		this.title=title;
+	}
+	public String getTitle() {
+		return title;
+	}
+	public void setAuthor(String author) {
+		this.author=author;
+	}
+	public String getAuthor() {
+		return author;
+	}
+	public void setYear(int year) {
+		this.year=year;
+	}
+	public int getYear() {
+		return year;
+	}
+	public String toString() {
+		return title+" "+author+" "+year;  
+	}
+	public int hashCode() {
+		return toString().hashCode();
+	}
+	public boolean equals(Object o) {
+		boolean flag=false;
+		if(o instanceof Book) {
+			Book b1=(Book)o;
+			if(this.title.equals(b1.getTitle()) && this.author.equals(b1.getAuthor()) && this.year==b1.getYear()) {
+				flag=true;
+			}
+		}
+		return flag;
+	}
+}
+
+// BookService.java
+import java.util.*;
+public abstract interface BookService {
+	public abstract boolean addBook(String title, String author, int year);
+	public abstract boolean updateBook(String title, String author, int year);
+	public abstract boolean deleteBook(String title);
+	public abstract List<Book> findAllBooks();
+	public abstract Book findBookByTitle(String title);
+	public abstract List<Book> findBooksByAuthor(String title);
+	public abstract List<Book> findBooksByYear(int year);
+}
+
+class - class - extends
+class - interface - implements
+interface - interface - extends
+interface - class - not possible
+
+Write a sub class of BookService interface
+// BookServiceImpl.java
+import java.util.*;
+public class BookServiceImpl implements BookService {
+	List<Book> bookList;
+	public BookServiceImpl() {
+		bookList=new ArrayList<Book>();
+	}
+	public boolean addBook(String title, String author, int year) {
+		Book book=new Book(title, author, year);
+		return bookList.add(book);
+	}
+	public List<Book> findAllBooks() {
+		return bookList;
+	}
+	public Book findBookByTitle(String title) {
+		Book book=null;
+		for(Book b1:bookList) {
+			if(title.equals(b1.getTitle())) {
+				book=b1;
+				break;
+			}
+		}
+		return book;
+	}
+	public List<Book> findBooksByAuthor(String author) {
+		List<Book> subList=new ArrayList<Book>();
+		for(Book b1:bookList) {
+			if(b1.getAuthor().equals(author)) {
+				subList.add(b1);
+			}
+		}
+		return subList;
+	}
+	public List<Book> findBooksByYear(int year) {
+		List<Book> subList=new ArrayList<Book>();
+		for(Book b1:bookList) {
+			if(b1.getYear()==year) {
+				subList.add(b1);
+			}
+		}
+		return subList;
+	}
+	public boolean updateBook(String title, String author, int year) {
+		boolean flag=false;
+		return flag;
+	}
+	public boolean updateBook(String title) {
+		boolean flag=false;
+		return flag;	
+	}
+}
+// BookClient.java
+import java.util.*;
+public class BookClient {
+	public static void main(String rags[]) {
+		BookService bs=new BookServiceImpl();
+		boolean flag=bs.addBook("Java Complete Reference", "Patrick Norton", 2020);
+		if(flag) 
+			System.out.println("Book added");
+		flag=bs.addBook("Thinking in Java", "Bruce Eckel", 2020);
+		if(flag) 
+			System.out.println("Book added");
+		flag=bs.addBook("How to Java", "Dieltel & Dieltel", 2022);
+		if(flag) 
+			System.out.println("Book added");
+		System.out.println("*******************************");
+		
+		System.out.println("Displaying all books");
+		List<Book> books=bs.findAllBooks();
+		for(Book b:books) {
+			System.out.println(b);
+		}
+		
+		System.out.println("*******************************");
+		System.out.println("Display books by year 2020");
+		List<Book> books=bs.findBooksByYear(2020);
+		for(Book b:books) {
+			System.out.println(b);
+		}
+
+		System.out.println("*******************************");
+		System.out.println("Display books by author");
+		List<Book> books=bs.findBooksByauthor("Patrick Norton");
+		for(Book b:books) {
+			System.out.println(b);
+		}
+	}
+}
+
+i) To use MySQL as a DB,  download XAMPP from internet and install it.
+Download mysql-connector-j-8.2.0.jar file also from internet.
+copy it into C:\ or D:\ drive, right click on the jar file, select copy as path from menu item, in the run prompt type env, click on Edit environment Varaibles button-> in the system variables, click on CLASSPATH setting. if CLASSPATH setting is not found click on New button
+Varaible Name: CLASSPATH
+Varaible Value: .;D:\Softwares\mysql-connector-j-8.2.0\mysql-connector-j-8.2.0.jar
+Please include C:\Program Files\Java\jdk1.8.0_202\bin in PATH environment variable
+
+ii) To verify the CLASSPATH
+open command prompt
+javap com.mysql.jdbc.Driver
+
+Note: bin directories must be always updated in PATH env var
+.jar extension files must be always updated in CLASSPATH env var
+
+iii) for mysql users
+open xampp control panel
+click on start buttons of both Apache and MySQL
+click on MSQL Admin button
+MySQL database admin console will open on browser
+click on New hype link in the left pane to create new Schema
+Create database: sbb7
+click on Create button
+
+iv) Write a JDBC program to establish connection to MySQL database
+open notepad
+// JDBC_Conn_1.java
+import java.sql.*; // JDBC API exist in this package
+public class JDBC_Conn_1 {
+	public static void main(String rags[]) throws Exception {
+		// Class.forName("com.mysql.jdbc.Driver");	
+		// Connection con=DriverManager.getConnection("jdbc:mysql://localhost:3306/sbb7", "root", "");
+
+		Class.forName("oracle.jdbc.driver.OracleDriver");
+		Connection con=DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:XE", "sbb7", "sbb7");
+		
+		System.out.println(con);
+	}
+}
+javac JDBC_Conn_1.java
+java JDBC_Conn_1
+
+To develop TODO application:
+---------------------------------
+1) create tables in MySQL/Oracle Database
+for MySQL:
+-------------
+create table register (
+	regid integer,    fname varchar(20),    lname varchar(20),
+    email varchar(20),    pass varchar(20),    mobile bigint,    address varchar(50),
+    constraint register_regid_pk primary key(regid)
+);
+
+create table tasks (
+	taskid integer,    taskname varchar(50),    taskdate varchar(10),   taskstatus integer check (taskstatus in (1,2,3)),    regid integer,
+    constraint tasks_regid_fk foreign key(regid) references register(regid), constraint tasks_cpk primary key(regid, taskid)
+);
+
+create table taskid_pks (
+	regid integer,  taskid integer,  constraint taskid_pks_regid_fk foreign key(regid) references register(regid));
+
+for oracle:
+-----------
+create table register (
+	regid number,    fname varchar2(20),    lname varchar2(20),
+    email varchar2(20),    pass varchar2(20),    mobile number,    address varchar2(50),
+    constraint register_regid_pk primary key(regid)
+);
+
+create table tasks (
+	taskid number,    taskname varchar2(50),    taskdate varchar2(10),   taskstatus number check (taskstatus in (1,2,3)),    regid number,
+    constraint tasks_regid_fk foreign key(regid) references register(regid), constraint tasks_cpk primary key(regid, taskid)
+);
+
+create table taskid_pks (
+	regid number,  taskid number,  constraint taskid_pks_regid_fk foreign key(regid) references register(regid));
+
+2) Write a JDBC program to insert record into register table using Statement object
+// DBConn.java
+import java.sql.*;
+public class DBConn {
+	static Connection con;
+	public static Connection getConn() throws Exception {
+		if(con==null) {
+			Class.forName("com.mysql.jdbc.Driver");
+			con=DriverManager.getConnection("jdbc:mysql://localhost:3306/sbb7", "root", "");
+		}
+		return con;
+	}
+}
+
+// JDBC_Insert_2.java
+import java.sql.*;
+import java.util.*;
+public class JDBC_Insert_2 {
+	public static void main(String rags[]) throws Exception {
+		Connection con=DBConn.getConn();
+		Statement stmt=con.createStatement();
+		
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Enter FName");
+		String fname=sc.nextLine();
+		System.out.println("Enter LName");
+		String lname=sc.nextLine();
+		System.out.println("Enter Email");
+		String email=sc.nextLine();
+		System.out.println("Enter Pass");
+		String pass=sc.nextLine();
+		System.out.println("Enter Mobile");
+		long mobile=sc.nextLong();
+		sc.nextLine();
+		System.out.println("Enter Address");
+		String address=sc.nextLine();
+		
+		// pk generation
+		int regid=0;
+		ResultSet rs=stmt.executeQuery("select max(regid) from register");
+		if(rs.next()) {
+			regid=rs.getInt(1);
+		}
+		regid++;
+		
+		// record insertion
+		int i=stmt.executeUpdate("INSERT INTO register VALUES ("+regid+",'"+fname+"','"+lname+"','"+email+"','"+pass+"',"+mobile+",'"+address+"')");
+		
+		if(i==1) 
+			System.out.println("Record inserted");
+		else
+			System.out.println("Insertion failed");
+		
+		rs.close(); stmt.close(); con.close();
+	}
+}
+
+// Insert record into register table using PreparedStatement
+// JDBC_Insert_3.java
+import java.sql.*;
+class JDBC_Insert_3 {
+	public static void main(String rags[]) throws Exception {
+		Connection con=DBConn.getConn();
+		Statement stmt=con.createStatement();
+		PreparedStatement pstmt=con.prepareStatement("INSERT INTO register VALUES (?,?,?,?,?,?,?)"); // ? is called as placeholder, IN parameter
+		
+		String fname=rags[0];
+		String lname=rags[1];
+		String email=rags[2];
+		String pass=rags[3];
+		long mobile=Long.parseLong(rags[4]);
+		String address=rags[5];
+		
+		// pk generation
+		int regid=0;
+		ResultSet rs=stmt.executeQuery("select max(regid) from register");
+		if(rs.next()) {
+			regid=rs.getInt(1);
+		}
+		regid++;
+		
+		// record insertion
+		pstmt.setInt(1, regid);
+		pstmt.setString(2, fname);
+		pstmt.setString(3, lname);
+		pstmt.setString(4, email);
+		pstmt.setString(5, pass);
+		pstmt.setLong(6, mobile);
+		pstmt.setString(7, address);
+		int i=pstmt.executeUpdate();
+
+		if(i==1)
+			System.out.println("TX Success");
+		else
+			System.out.println("TX Failed");
+		
+		rs.close(); pstmt.close(); stmt.close(); con.close();
+	}
+}
+
+java JDBC_Insert_3 XYZ ABC xyz@gmail.com abc 9848012345 DPochampally
+
+// Login Authentication using email and pass
+// JDBC_Select_4.java
+import java.sql.*;
+import java.util.*;
+class JDBC_Select_4 {
+	public static void main(String rags[]) throws Exception {
+		Connection con=DBConn.getConn();
+		Statement stmt=con.createStatement();
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Enter Email");
+		String email=sc.nextLine();
+		System.out.println("Enter Pass");
+		String pass=sc.nextLine();
+		ResultSet rs=stmt.executeQuery("select * from register where email='"+email+"' and pass='"+pass+"'");
+		if(rs.next()) {
+			System.out.println("Login Success");
+		} else {
+			System.out.println("Login Failed");
+		}
+		rs.close(); stmt.close(); con.close();
+	}
+}
+
+// Write a JDBC program to insert record into tasks table
+// JDBC_Insert_5.java
+import java.sql.*;
+import java.util.*;
+class JDBC_Insert_5 {
+	public static void main(String rags[]) throws Exception {
+		Connection con=DBConn.getConn();
+		Statement stmt=con.createStatement();
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Enter Task Name");
+		String taskName=sc.nextLine();
+		System.out.println("Enter Task Date dd-mm-yyyy");
+		String taskDate=sc.nextLine();
+		System.out.println("Enter Task Status");
+		int taskStatus=sc.nextInt(); sc.nextLine();
+		System.out.println("Enter Regid");
+		int regid=sc.nextInt(); sc.nextLine();
+		PreparedStatement pstmt1=con.prepareStatement("INSERT INTO tasks VALUES (?,?,?,?,?)");
+		PreparedStatement pstmt2=con.prepareStatement("UPDATE taskid_pks SET taskid=? WHERE regid=?");
+		// pk generation
+		int taskid=0; 
+		boolean isNew=true;
+		ResultSet rs=stmt.executeQuery("select taskid from taskid_pks WHERE regid="+regid);
+		if(rs.next()) {
+			taskid=rs.getInt(1);
+			isNew=false;
+		}
+		taskid++;
+		con.setAutoCommit(false); // for TX management
+		// insert record into tasks table
+		pstmt1.setInt(1, taskid);
+		pstmt1.setString(2, taskName);
+		pstmt1.setString(3, taskDate);
+		pstmt1.setInt(4, taskStatus);
+		pstmt1.setInt(5, regid);
+		int i=pstmt1.executeUpdate();
+		
+		int j=0;
+		if(isNew) {
+			j=stmt.executeUpdate("INSERT INTO taskid_pks VALUES ("+regid+","+taskid+")");
+		} else {
+			pstmt2.setInt(1, taskid);
+			pstmt2.setInt(2, regid);
+			j=pstmt2.executeUpdate();
+		}
+		
+		if(i==1 && j==1) {
+			con.commit(); System.out.println("Task inserted");
+		} else {
+			con.rollback(); System.out.println("TX Failed");
+		}
+		rs.close(); pstmt2.close(); pstmt1.close(); stmt.close(); con.close();
+	}
+}
+
+/*
+Write a JDBC program to access email, pass, verify them in register table
+If login is successful, retrieve regid, with the regid retrieve tasks from tasks table.
+If login fails, display Login Failed
+*/
+// JDBC_Select_6.java
+import java.util.*;
+import java.sql.*;
+public class JDBC_Select_6 {
+	public static void main(String rags[]) throws Exception {
+		Connection con=DBConn.getConn();
+		Statement stmt=con.createStatement();
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Enter Email");
+		String email=sc.nextLine();
+		System.out.println("Enter Pass");
+		String pass=sc.nextLine();
+		ResultSet rs=stmt.executeQuery("select regid from register where email='"+email+"' and pass='"+pass+"'");
+		int regid=0;
+		if(rs.next()) {
+			regid=rs.getInt(1);
+		} else {
+			System.out.println("Login Failed");
+			System.exit(0);
+		}
+		
+		if(regid>0) {
+			rs=stmt.executeQuery("select * from tasks where regid="+regid);
+			while(rs.next()) {
+				System.out.print(rs.getInt(1)+" ");
+				System.out.print(rs.getString(2)+" ");
+				System.out.print(rs.getString(3)+" ");
+				System.out.println(rs.getInt(4));
+			}
+		}
+		rs.close(); stmt.close(); con.close();
+	}
+}
+
+Developing Dynamic web application in Java:
+--------------------------------------------------
+Download and copy Eclipse Enterprise Edition and Tomcat 7/8.5 version zip files into D:\Softwares directory and extract it into that folder
+
+create environment variable
+JAVA_HOME:C:\Program Files\Java\jdk-17
+
+Make sure to have D:\sbb7 folder in D:\ drive
+
+Changing the Tomcat port number from 8080 to 8081
+D:\Softwares\apache-tomcat-7.0.99-windows-x64\apache-tomcat-7.0.99\conf\
+open server.xml file
+<Connector port="8080" replace port with 8081
+
+Placing eclipse shortcut on Desktop:
+D:\Softwares\eclipse-jee-2023-12-R-win32-x86_64\eclipse\eclipse.exe
+right click on eclipse.exe-> Send To-> Desktop (create shortcut)
+
+Double click on eclipse icon, Eclipse IDE opens-> Dialog box opens
+Workspace directory as D:\A1 16GB\A_IARE\2024 PAT\SBB7
+Click on Launch
+ 
+Close the welcome page
+
+In the left hand side Project Explorer tab-> click on Create a Dynamic Web Project hyperlink
+					or
+File-> New-> Dynamic Web Project-> 
+Project name:sbb7_todo
+Click on New Runtime button under Target Runtime
+Expand Apache
+	Apache Tomcat v7.0
+	click on Next-> in the Tomcat Installation direcrtory-> click on Browse button
+	D:\Softwares\apache-tomcat-7.0.99-windows-x64\apache-tomcat-7.0.99
+	click on Installed JREs button under JRE option
+	click on Add-> Next-> 
+	JRE Home:_____________________click on Directory
+	give the path of JDK installation folder
+	C:\Program Files\Java\jdk-17
+	JRE name:jdk-17
+	click on Finish
+	click on Apply & Close
+	select jdk-17 from the drop down list box
+	click on Finish
+	click on Next-> Next-> select Generate web.xml checkbox
+	click on Finish button
+	
+DB creation:
+--------------
+open xampp control panel-> click on Apache start button, MySQL start button
+click on MySQL Admin button-> click on New link in the left pane to create a new schema
+Create Database:sbb7_todo
+click on Create button
+
+In the SQL tab copy all the table creation commands
+create table register (
+	regid integer,    fname varchar(20),    lname varchar(20),
+    email varchar(20),    pass varchar(20),    mobile bigint,    address varchar(50),
+    constraint register_regid_pk primary key(regid)
+);
+
+create table tasks (
+	taskid integer,    taskname varchar(50),    taskdate varchar(10),   taskstatus integer check (taskstatus in (1,2,3)),    regid integer,
+    constraint tasks_regid_fk foreign key(regid) references register(regid), constraint tasks_cpk primary key(regid, taskid)
+);
+
+create table taskid_pks (
+	regid integer,  taskid integer,  constraint taskid_pks_regid_fk foreign key(regid) references register(regid));
+
+click on Go button
+
+the blank web project directory structure looks like below:
+sbb7_todo
+	src
+		main
+			java
+			webapp
+				WEB-INF
+					web.xml
+					
+Our project directory structure:
+sbb7_todo
+	src
+		main
+			java
+				beans
+					Register.java
+					Task.java
+				dao
+					ToDoDAO.java
+					ToDoDAOImpl.java
+				factory
+					DBConn.java
+				servlets
+					RegisterServlet.java
+					LoginServlet.java
+					AddTaskServlet.java
+					TaskCompletedServlet
+					LogoutServlet.java
+			webapp
+				Register.html
+				Login.jsp
+				ViewTasks.jsp
+
+Classes to implement:
+------------------------
+Register.java, Task.java
+DBConn.java
+ToDoDAO.java, ToDoDAOImpl.java
+Register.html, RegisterServlet.java
+Login.jsp, LoginServlet.java
+ViewTasks.jsp
+AddTaskServlet.java, TaskCompletedServlet.java, LogoutServlet.java
+
+Generate Java Beans:
+Right click on the project-> New-> Class
+Package:beans
+Name:Register.java
+click on Finish
+
+To implement Java Bean/Encapsulation
+1.) Declare class as public
+2.) Declare variables as private
+3.) Generate one no parameter and parametrized constructors
+4.) Generate one pair of public setter and getter method for each private variable
+5) Override equals(), toString() and hashCode() methods
+
+public class Register {
+
+	private int regid;
+	private String fname;
+	private String lname;
+	private String email;
+	private String pass;
+	private long mobile;
+	private String address;
+
+	Right click on the class-> Source-> Generate Constructor from super class, using fields, Generate Setters and Getters 
+
+	public String toString() {
+		return regid+" "+fname+" "+lname+" "+email+" "+pass+" "+mobile+" "+address;
+	}
+	public int hashCode() {
+		return toString().hashCode();
+	}
+	public boolean equals(Object o) {
+		boolean flag=false;
+		if(o instanceof Register) {
+			Register reg=(Register)o;
+			if( this.regid==reg.getRegid() && this.fname.equals(reg.getFname()) && this.lname.equals(reg.getLname()) && this.email.equals(reg.getEmail()) && this.pass.equals(reg.getPass()) &&  this.mobile==reg.getMobile() && this.address.equals(reg.getAddress()) ) {
+				flag=true;
+			}
+		}
+		return flag;
+	}
+}
+
+Generate one more java bean named Task
+int taskid
+String taskname
+String taskdate
+int taskstatus
+int regid
+
+Right click on the project-> New-> class ->
+Package:factory
+Name:DBConn
+public class DBConn {
+	static Connection con;
+	private DBConn() {}
+	
+	// factory method that create and return Connection as singleton object
+	public static Connection getConn() {
+		try {
+			if(con==null) {
+				Class.forName("com.mysql.jdbc.Driver");
+				con=DriverManager.getConnection("jdbc:mysql://localhost:3306/sbb7", "root", "");
+			}
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		return con;
+	}
+}
+
+Right click on the project-> New-> interface
+Package Name:dao
+Name:ToDoDAO
+public interface ToDoDAO {
+	public int register(Register reg);
+	public int login(String email, String pass);
+	public int addTask(Task task, int regid);
+	public List<Task> findAllTasksByRegid(int regid);
+	public boolean markTaskCompleted(int taskid, int regid);
+}
+
+// ToDoDAOImpl.java
+Right click on the project-> New-> Class->
+Package:dao
+Name:ToDoDAOImpl
+Super interface:ToDoDAO
+
+package dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+import beans.Register;
+import beans.Task;
+import factory.DBConn;
+
+public class ToDoDAOImpl implements ToDoDAO {
+
+	Connection con;
+	Statement stmt;
+	PreparedStatement pstmt1, pstmt2, pstmt3, pstmt4;
+	ResultSet rs;
+	static ToDoDAO toDoDAO;
+	
+	// to make class Singleton we declared constructor as private
+	private ToDoDAOImpl() {
+		try {
+			con=DBConn.getConn();
+			stmt=con.createStatement();
+			pstmt1=con.prepareStatement("INSERT INTO register VALUES (?,?,?,?,?,?,?)");
+			pstmt2=con.prepareStatement("INSERT INTO tasks VALUES (?,?,?,?,?)");
+			pstmt3=con.prepareStatement("INSERT INTO taskid_pks VALUES (?,?) ");
+			pstmt4=con.prepareStatement("UPDATE taskid_pks SET taskid=? WHERE regid=?");
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	// to return singleton object
+	public static ToDoDAO getInstance() {
+		if(toDoDAO==null)
+			toDoDAO=new ToDoDAOImpl();
+		return toDoDAO;
+	}
+	
+	@Override
+	public int register(Register register) {
+		int regid=0;
+		try {
+			// pk generation
+			rs=stmt.
+			executeQuery("select max(regid) from register");
+			if(rs.next()) {
+				regid=rs.getInt(1);
+			}
+			regid++;
+			
+			// record insertion
+			pstmt1.setInt(1, regid);
+			pstmt1.setString(2, register.getFname());
+			pstmt1.setString(3, register.getLname());
+			pstmt1.setString(4, register.getEmail());
+			pstmt1.setString(5, register.getPass());
+			pstmt1.setLong(6, register.getMobile());
+			pstmt1.setString(7, register.getAddress());
+			int i=pstmt1.executeUpdate();
+			if(i==1)
+				System.out.println(
+				"Record inserted into register table");
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		// return statement
+		return regid;
+	}
+
+	@Override
+	public int login(String email, String pass) {
+		int regId=0;
+		try {
+			rs=stmt.executeQuery("select regid from register where email='"+email+"' and pass='"+pass+"'");
+			if(rs.next()) {
+				regId=rs.getInt(1);
+			}
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		return regId;
+	}
+
+	@Override
+	public boolean addTask(Task task, int regid) {
+		int taskId=0;
+		boolean isNew=true;
+		int i,j=0;
+		try {
+			rs=stmt.executeQuery("select taskid from taskid_pks where regid="+regid);
+			if(rs.next()) {
+				isNew=false;
+				taskId=rs.getInt(1);
+			}
+			taskId++;
+			
+			con.setAutoCommit(false);
+			pstmt2.setInt(1, taskId);
+			pstmt2.setString(2, task.getTaskname());
+			pstmt2.setString(3, task.getTaskdate());
+			pstmt2.setInt(4, task.getTaskstatus());
+			pstmt2.setInt(5, task.getRegid());
+			i=pstmt2.executeUpdate();
+			
+			if(isNew) {
+				pstmt3.setInt(1, task.getRegid());
+				pstmt3.setInt(2, taskId);
+				j=pstmt3.executeUpdate();
+			} else {
+				pstmt4.setInt(1, taskId);
+				pstmt4.setInt(2, task.getRegid());
+				j=pstmt4.executeUpdate();
+			}
+			
+			if(i==1 && j==1) {
+				con.commit();
+				System.out.println("TX Success, task added");
+			} else {
+				con.rollback();
+				System.out.println("TX Failed");
+			}
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		return isNew;
+	}
+
+	@Override
+	public List<Task> findAllTasksByRegId(int regid) {
+		List<Task> taskList=new ArrayList<Task>();
+		try {
+			rs=stmt.executeQuery("select * from tasks where regid="+regid);
+			while(rs.next()) {
+				Task task=new Task(rs.getInt(1),rs.getString(2),rs.getString(3),rs.getInt(4),rs.getInt(5));
+				taskList.add(task);
+			}
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		return taskList;
+	}
+
+	@Override
+	public boolean markTaskCompleted(int regid, int taskid) {
+		boolean flag=false;
+		try {
+			int i=stmt.executeUpdate("update tasks set taskstatus=3 where regid="+regid+" and taskid="+taskid);
+			if(i==1) {
+				flag=true;
+				System.out.println("Task "+taskid+" of "+regid+" completed");
+			}
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		return flag;
+	}
+}
+
+Register.html-> RegisterServlet-> dao.register()
+Login.html-> LoginServlet-> dao.login()
+ViewTasks.jsp-> AddTaskServlet-> dao.addTask()
+				     -> MarkTaskCompletedServlet-> dao.markTaskCompleted()
+					 -> LogoutServlet
+
+Right click on the project-> New-> HTML
+
+Name:Register.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <!-- Bootstrap CSS Link -->
+    <link href="bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Registration Form</h2>
+        <form method="post" action="./RegisterServlet">
+            <div class="row mb-3">
+                <label for="fname" class="col-sm-2 col-form-label">FName</label>
+                <div class="col-sm-10">
+                    <input type="text" class="form-control" id="fname" name="fname" required>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="lname" class="col-sm-2 col-form-label">LName</label>
+                <div class="col-sm-10">
+                    <input type="text" class="form-control" id="lname" name="lname" required>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="email" class="col-sm-2 col-form-label">Email</label>
+                <div class="col-sm-10">
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="pass" class="col-sm-2 col-form-label">Pass</label>
+                <div class="col-sm-10">
+                    <input type="password" class="form-control" id="pass" name="pass" required>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="mobile" class="col-sm-2 col-form-label">Mobile</label>
+                <div class="col-sm-10">
+                    <input type="text" class="form-control" id="mobile" name="mobile" required>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="address" class="col-sm-2 col-form-label">Address</label>
+                <div class="col-sm-10">
+                    <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-2"></div>
+                <div class="col-sm-10">
+                    <button type="submit" class="btn btn-primary" name="submit">Register</button>
+                    <button type="reset" class="btn btn-secondary" name="reset">Clear</button>
+                </div>
+            </div>
+        </form>
+    </div>
+ 	<div class="text-center mt-3">
+        <p>Existing User? <a href="Login.jsp">Login</a></p>
+    </div>
+    <!-- Bootstrap JS & Popper.js Link -->
+    <script src="popper.min.js"></script>
+    <script src="bootstrap.min.js"></script>
+</body>
+</html>
+
+write a RegisterServlet.java
+Right click on the project-> New-> Servlet
+Java Package:servlets
+Class name:RegisterServlet
+Superclass:javax.servlet.http.HttpServlet
+click on Next-> Next-> unselect doGet() and select only doPost() checkbox
+click on Finish
+package servlets;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import beans.Register;
+import dao.ToDoDAO;
+import dao.ToDoDAOImpl;
+
+
+@WebServlet("/RegisterServlet")
+public class RegisterServlet extends HttpServlet {
+	
+	public void doPost(
+			HttpServletRequest request, 
+			HttpServletResponse response) 
+					throws ServletException, IOException {
+		response.setContentType("text/html");
+		PrintWriter out=response.getWriter();
+		
+		// read form data
+		String fname=request.getParameter("fname").trim();
+		String lname=request.getParameter("lname").trim();
+		String email=request.getParameter("email").trim();
+		String pass=request.getParameter("pass").trim();
+		long mobile=Long.parseLong(request.getParameter("mobile").trim());
+		String address=request.getParameter("address").trim();
+		
+		// call the dao method
+		ToDoDAO dao=ToDoDAOImpl.getInstance();
+		Register r=new Register(0,fname,lname,email,pass,mobile,address);
+		int i=dao.register(r);
+		if(i>0)
+			response.sendRedirect("Login.jsp");
+		else
+			out.println("Registration Failed");
+	}
+}
+
+Login.jsp
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <!-- Bootstrap CSS Link -->
+    <link href="bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap JS & Popper.js Link -->
+    <script src="popper.min.js"></script>
+    <script src="bootstrap.min.js"></script>
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Login Form</h2>
+        <form method="post" action="./LoginServlet">
+            <div class="row mb-3">
+                <label for="email" class="col-sm-2 col-form-label">Email</label>
+                <div class="col-sm-10">
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="pass" class="col-sm-2 col-form-label">Pass</label>
+                <div class="col-sm-10">
+                    <input type="password" class="form-control" id="pass" name="pass" required>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-2"></div>
+                <div class="col-sm-10">
+                    <button type="submit" class="btn btn-primary" name="submit">Login</button>
+                    <button type="reset" class="btn btn-secondary" name="reset">Clear</button>
+                </div>
+            </div>
+        </form>
+    </div>
+	<div class="text-center mt-3">
+        <p>New User? <a href="Register.html">SignUp</a></p>
+    </div>
+<%
+	// JSP Scriptlet
+	Object o=request.getAttribute("loginError");
+%>
+<p align="center" style="background-color:yellow;color:red">
+		<%=(o==null)?"":o.toString()%>
+</p>
+</body>
+</body>
+</html>
+
+rename Login.html as Login.jsp
+open RegisterServlet modify response.sendRedirect("Login.jsp");
+open Register.html modify <a href="Login.jsp">
+In the Login.jsp
+<%
+	// JSP Scriptlet
+	Object o=request.getAttribute("loginError");
+%>
+<p align="center" style="background-color:yellow;color:red">
+		<%=(o==null)?"":o.toString()%>
+</p>
+</body>
+
+Write a LoginServlet
+Right click on the project-> New-> Servlet-> 
+Java Package:servlets
+Classname:LoginServlet
+Next-> Next-> uncheck doGet() checkbox
+click on Finish
+
+// LoginServlet.java
+package servlets;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.ServletContext;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import dao.ToDoDAO;
+import dao.ToDoDAOImpl;
+
+@WebServlet("/LoginServlet")
+public class LoginServlet extends HttpServlet {
+	public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		response.setContentType("text/html");
+		PrintWriter out=response.getWriter();
+		HttpSession session=request.getSession();
+		ServletContext context=getServletContext();
+		
+		String email=request.getParameter("email").trim();		
+		String pass=request.getParameter("pass").trim();
+		
+		boolean isValid=true;
+		if(email.length()==0 || pass.isEmpty()) {
+			request.setAttribute("loginError", "Email/Pass is Empty");
+			isValid=false;
+		} else {
+		
+			ToDoDAO dao=ToDoDAOImpl.getInstance();
+			int regId=dao.login(email, pass);
+			session.setAttribute("regId", regId);
+			
+			if(regId>0) {
+				context.getRequestDispatcher("/ViewTasks.jsp").forward(request,  response);
+			} else {
+				request.setAttribute("loginError",  "Email/Pass is wrong");
+				isValid=false;
+			}// else
+		}// else	
+		if(isValid==false) {
+			context.getRequestDispatcher("/Login.jsp").forward(request,response);
+		}//if
+	}
+}
+
+open ToDoDAO interface
+public String getFnameByRegId(int regId);
+
+open ToDoDAOImpl class
+public String getFnameByRegId(int regId) {
+	String fname=null;
+	try {
+		rs=stmt.executeQuery("select fname from register where regid="+regId);
+		if(rs.next()) {
+			fname=rs.getString(1);
+		}
+	} catch(Exception e) {
+		e.printStackTrace();
+	}
+	return fname;
+}
+
+
+Create a ViewTasks.jsp
+Right click on the project-> New-> JSP
+File name:ViewTasks.jsp
+<%@page import="beans.Task"%>
+<%@page import="java.util.List"%>
+<%@ page import="dao.ToDoDAO" %>
+<%@ page import="dao.ToDoDAOImpl" %>
+<!-- welcome strip -->
+<p align='right'>
+	Welcome 
+	<% 
+	ToDoDAO dao=ToDoDAOImpl.getInstance();
+	int regId=Integer.parseInt(
+		session.getAttribute("regId").toString());
+	String fname=dao.getFnameByRegId(regId);
+	%>
+	<%=fname%>,
+	<a href="./LogoutServlet">Logout</a>
+</p>
+
+<!-- Add Task Form -->
+<table align="center" width="20" border="1">
+	<form method="post" action="./AddTaskServlet">
+		<tr>
+			<th>Task Name</th>
+			<td><input type="text" name="taskName"></td>
+		</tr>
+		<tr>
+			<th>Task Date</th>
+			<td><input type="text" name="taskDate" 
+							placeholder="dd-mm-yyyy"></td>
+		</tr>
+		<tr>
+			<th>Task Status</th>
+			<td>
+				<select name="taskStatus">
+					<option value="1">Not Yet Started</option>
+					<option value="2">In Progress</option>
+					<option value="3">Completed</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th><input type="submit" name="submit" value="Add Task"></th>
+			<td><input type="reset" name="reset" value="Clear"></td>
+		</tr>		
+	</form>
+</table>
+
+<!-- View Tasks Page -->
+<%
+	List<Task> tasks=dao.findAllTasksByRegId(regId);
+%>
+<table align='center' width="40" border="1">
+	<tr>
+		<th>TaskID</th>
+		<th>TaskName</th>
+		<th>TaskDate</th>
+		<th>TaskStatus</th>
+		<th></th>
+	</tr>
+	<%
+		for(Task task:tasks) {
+			int taskId=task.getTid();
+			String taskName=task.getTaskname();
+			String taskDate=task.getTaskdate();
+			int taskStatus=task.getTaskstatus();
+	%>
+	<% 
+		if(taskStatus!=3) {
+	%>
+		<tr>
+			<td><%=taskId%></td>
+			<td><%=taskName%></td>
+			<td><%=taskDate%></td>
+			<td><%=taskStatus%></td>
+			<td><a href="./CompletedServlet?regId=<%=regId%>&taskId=<%=taskId%>">Completed</a></td>
+		</tr>
+	<%
+		} else {
+	%>
+		<tr style="text-decoration:line-through; ">
+			<td><%=taskId%></td>
+			<td><%=taskName%></td>
+			<td><%=taskDate%></td>
+			<td><%=taskStatus%></td>
+			<td>Completed</td>
+		</tr>
+	<%
+	} 
+	%>
+	<%
+	}
+	%>
+</table>
+
+Create a AddTaskServlet
+// AddTaskServlet.java
+package servlets;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.ServletContext;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import beans.Task;
+import dao.ToDoDAO;
+import dao.ToDoDAOImpl;
+
+
+@WebServlet("/AddTaskServlet")
+public class AddTaskServlet extends HttpServlet {
+	public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		response.setContentType("text/html");
+		PrintWriter out=response.getWriter();
+		HttpSession session=request.getSession();
+		ServletContext context=getServletContext();
+		
+		String taskName=request.getParameter("taskName").trim();
+		String taskDate=request.getParameter("taskDate").trim();
+		int taskStatus=Integer.parseInt(request.getParameter("taskStatus").trim());
+		int regId=Integer.parseInt(session.getAttribute("regId").toString());
+		
+		Task task=new Task(0, taskName,taskDate,taskStatus,regId);
+		
+		ToDoDAO dao=ToDoDAOImpl.getInstance();
+		boolean flag=dao.addTask(task, regId);
+		
+		if(flag) {
+			context.getRequestDispatcher("/ViewTasks.jsp").forward(request, response);
+		} else {
+			out.println("error:add task failed");
+		}
+	}
+}
+
+Write one more CompletedServlet
+package servlets;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.ServletContext;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import dao.ToDoDAO;
+import dao.ToDoDAOImpl;
+
+@WebServlet("/CompletedServlet")
+public class CompletedServlet extends HttpServlet {
+	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		response.setContentType("text/html");
+		PrintWriter out=response.getWriter();
+		ServletContext context=getServletContext();
+
+		int regId=Integer.
+		parseInt(request.getParameter("regId"));
+		int taskId=Integer.
+		parseInt(request.getParameter("taskId"));
+		
+		ToDoDAO dao=ToDoDAOImpl.getInstance();
+		boolean flag=dao.markTaskCompleted(regId, taskId);
+		
+		if(flag) {
+			context.getRequestDispatcher("/ViewTasks.jsp").
+			forward(request, response);
+		}
+	}
+}
+
+Create last servlet LogoutServlet
+package servlets;
+
+import java.io.IOException;
+
+import javax.servlet.ServletContext;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+@WebServlet("/LogoutServlet")
+public class LogoutServlet extends HttpServlet {
+	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		ServletContext context=getServletContext();
+		HttpSession session=request.getSession();
+		session.invalidate();
+		context.getRequestDispatcher("/Login.jsp").forward(request, response);
+	}
+}
+
+Git (Source Code Management):
+-----------------------------------
+1) Install git for windows for maintaining local repository 
+https://github.com/git-for-windows/git/releases/download/v2.48.1.windows.1/Git-2.48.1-64-bit.exe
+
+2) Create account int GitHub to maintain code in remote repository
+Goto GitHub.com, 
+	create a repository name sbb7_todo
+	select Public radio button
+	select Add a README file checkbox
+	click on Create Repository
+
+3) goto sbb7_todo folder (our web project folder) where build, src folders exist
+D:\A1 16GB\A_IARE\2024 PAT\SBB7\sbb7_todo
+
+git --version
+dir /a:h (shows no hidden folder)
+
+git init creates local repository:
+----------------------------------
+git init
+dir (current web project files)
+dir /a:h (shows .git hidden folder)
+
+git config --global user.name "activesurya"
+git config --global user.email "activesurya@gmail.com"
+git remote add origin https://github.com/activesurya/sbb7_todo
+git pull origin main (remote repo content updated in our local directory)
+
+git ls-files
+git status
+git add .
+git ls-files
+git status
+
+git commit -m "sub2_todo project added to local repo"
+git ls-files
+git status
+
+git push -u origin master (pushes the local repo code into github remote repo)
+
+refresh repository page 
+and select the branch as master
+
+git branch -m master main
+git push -u origin main
+
+=========================
+Maven (A Project Management Tool):
+=========================
+Maven?
+Maven is a powerful project management tool that is based on POM (project object model). It is used for projects build, dependency and documentation. Maven can manage a project's build, reporting and documentation from a single piece of information.
+
+repo.maven.apache.org/maven2
+
+PATH
+............;D:\Softwares\apache-maven-3.9.5\bin
+
+MAVEN_HOME
+;D:\Softwares\apache-maven-3.9.5
+
+========================
+To create first project in Maven:
+========================
+create one folder called maven-demo in C:\ or D:\ drive
+open command prompt in C:\sbb7
+
+command to generate standalone java project:
+----------------------------------------------------
+mvn archetype:generate -DgroupId=com.surya -DartifactId=hellomaven -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+
+cd hellomaven
+
+the direectory structure of
+hellomaven
+	src
+		main
+			java
+				com
+					surya
+						App.java
+		test
+			java
+				com
+					surya
+						AppTest.java
+				
+	target
+		hellomaven-1.0-SNAPSHOT.jar (this file is generated after typing mvn install command)
+	
+	pom.xml
+	
+mvn install
+java -cp target/hellomaven-1.0-SNAPSHOT.jar com.surya.App
+
+
+=================================
+To create a one more java web project - loginweb:
+=================================
+Goto maven-demo folder
+
+command to generate java web project:
+----------------------------------------------------
+mvn archetype:generate -DgroupId=com.surya -DartifactId=LoginWeb -DarchetypeArtifactId=maven-archetype-webapp -DinteractiveMode=faslee
+
+LoginWeb
+	src
+		main
+			java
+				in
+					ac
+						iare
+							LoginServlet.java
+			resources
+			webapp
+				index.jsp
+				Login.html
+				LoginFailed.html
+				LoginSuccess.jsp
+				WEB-INF
+					web.xml
+
+	target
+			LoginWeb.war (this file generated after execute mvn install command 
+	pom.xml
+	
+<!-- Login.html -->
+<html>
+	<head>
+		<title>Login Form</title>
+	</head>
+	<body>
+		<form method="post" action="./LoginServlet">
+			<table align='center' width='18%' border='1px'>
+				<tr>
+					<th>User</th>
+					<td><input type='text' name='user'></td>
+				</tr>
+				<tr>
+					<th>Pass</th>
+					<td><input type='password' name='pass'></td>
+				</tr>
+				<tr>
+					<th><input type='submit' name='submit' value="Login"></th>
+					<td><input type='reset' name='reset' value="Clear"></td>
+				</tr>
+			</table>
+		</form>	
+	</body>
+</html>
+
+<!-- LoginFailed.html -->
+Login Failed
+
+<%-- LoginSuccess.jsp --%>
+<p align="right" style="background-color:grey;color:white;width:100%;height:10%">Login Success <%=request.getAttribute("user")%></p>
+
+// LoginServlet.java
+package in.ac.iare;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.io.*;
+public class LoginServlet extends HttpServlet {
+	public void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		response.setContentType("text/html");
+		PrintWriter out=response.getWriter();
+		String user=request.getParameter("user").trim();
+		String pass=request.getParameter("pass").trim();
+		if(user.equals("abc") && pass.equals("xyz")) {
+			request.setAttribute("user", user);
+			getServletContext().getRequestDispatcher("/LoginSuccess.jsp").forward(request, response);
+		} else {
+			response.sendRedirect("./LoginFailed.html");
+		}
+	}
+}
+
+src\main\webapp\WEB-INF\web.xml
+<!DOCTYPE web-app PUBLIC
+ "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+ "http://java.sun.com/dtd/web-app_2_3.dtd" >
+
+<web-app>
+	<servlet>
+		<servlet-name>LoginServlet</servlet-name>
+		<servlet-class>in.ac.iare.LoginServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>LoginServlet</servlet-name>
+		<url-pattern>/LoginServlet</url-pattern>
+	</servlet-mapping>
+	<welcome-file-list>
+		<welcome-file>Login.html</welcome-file>
+	</welcome-file-list>
+</web-app>
+
+mvn install
+war file will be generated in target folder
+deploy the jar file into tomcat\webapps directory
+Goto tomcat\bin and click on startup.bat
+open browser and type the URL as
+http://localhost:8080/webprojectname
+
